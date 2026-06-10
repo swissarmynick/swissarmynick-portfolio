@@ -17,6 +17,16 @@ const tools = [
 
 const projects = [
   {
+    id: 0,
+    title: "SheetBridge",
+    description:
+      "A safety-first, two-way Google Sheets ↔ Shopify sync that snapshots every product before it writes — so a bad sync is one click away from reversible. Launching soon; early-access stores lock founder pricing for life.",
+    tags: ["SaaS", "Shopify", "Google Sheets", "Launching Soon"],
+    image: "/placeholder.svg?height=400&width=600",
+    gradient: "from-emerald-200 to-teal-300",
+    link: "https://sheetbridge.app",
+  },
+  {
     id: 1,
     title: "Voice Agent Playground",
     description:
@@ -124,6 +134,9 @@ export default function Portfolio() {
           <nav className="flex items-center justify-center space-x-8">
             <a href="#about" className="text-gray-600 hover:text-gray-900 transition-colors font-medium">
               About
+            </a>
+            <a href="#sheetbridge" className="text-gray-600 hover:text-gray-900 transition-colors font-medium">
+              SheetBridge
             </a>
             <a href="#projects" className="text-gray-600 hover:text-gray-900 transition-colors font-medium">
               Projects
@@ -251,6 +264,73 @@ export default function Portfolio() {
                     <span className="text-red-500 text-sm">✓</span>
                   </div>
                   <p className="text-gray-600">Creating a flexible, personal brand for a curious creator</p>
+                </li>
+              </ul>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Featured: SheetBridge */}
+      <section id="sheetbridge" className="py-20 bg-gray-900 text-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <motion.div
+            className="grid md:grid-cols-2 gap-12 items-center"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <div>
+              <span className="inline-block bg-emerald-500/20 text-emerald-300 text-sm font-medium px-4 py-1.5 rounded-full mb-6">
+                Now building · Launching soon
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold mb-6">
+                SheetBridge<span className="text-emerald-400">.</span>
+              </h2>
+              <p className="text-xl text-gray-300 mb-4">
+                The Shopify ↔ Google Sheets sync you can always undo.
+              </p>
+              <p className="text-gray-400 mb-8">
+                Two-way sync built safety-first: SheetBridge snapshots every product before it writes, validates
+                changes against the classic catalog-killers, and rolls back any sync in one click. For Shopify stores
+                with 200–20,000 SKUs — and the agencies and VAs who run them.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <a href="https://sheetbridge.app" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className="bg-emerald-500 hover:bg-emerald-600 text-white">
+                    Join the Waitlist <ExternalLink className="ml-2 h-4 w-4" />
+                  </Button>
+                </a>
+              </div>
+              <p className="text-gray-500 text-sm mt-4">Early-access stores lock founder pricing for life.</p>
+            </div>
+            <div className="bg-gray-800 rounded-2xl p-8">
+              <h3 className="font-semibold text-lg mb-6 text-gray-200">Why stores join the waitlist</h3>
+              <ul className="space-y-4">
+                <li className="flex items-start">
+                  <div className="h-6 w-6 rounded-full bg-emerald-500/20 flex items-center justify-center mr-3 mt-0.5">
+                    <span className="text-emerald-400 text-sm">✓</span>
+                  </div>
+                  <p className="text-gray-300">Snapshot before every write — your catalog finally has an undo button</p>
+                </li>
+                <li className="flex items-start">
+                  <div className="h-6 w-6 rounded-full bg-emerald-500/20 flex items-center justify-center mr-3 mt-0.5">
+                    <span className="text-emerald-400 text-sm">✓</span>
+                  </div>
+                  <p className="text-gray-300">One-click rollback for a product, a variant, or the whole store</p>
+                </li>
+                <li className="flex items-start">
+                  <div className="h-6 w-6 rounded-full bg-emerald-500/20 flex items-center justify-center mr-3 mt-0.5">
+                    <span className="text-emerald-400 text-sm">✓</span>
+                  </div>
+                  <p className="text-gray-300">Refuses to guess — on a conflict it pauses, it doesn't overwrite</p>
+                </li>
+                <li className="flex items-start">
+                  <div className="h-6 w-6 rounded-full bg-emerald-500/20 flex items-center justify-center mr-3 mt-0.5">
+                    <span className="text-emerald-400 text-sm">✓</span>
+                  </div>
+                  <p className="text-gray-300">Honest flat pricing — $19 / $39 / $79, no scale cliff at 20,000 SKUs</p>
                 </li>
               </ul>
             </div>
@@ -578,9 +658,17 @@ function ProjectCard({
             ))}
           </div>
           <div className="flex items-center space-x-4">
-            <Button variant="outline" size="sm" className="bg-white/50 backdrop-blur-sm hover:bg-white/70">
-              View Project <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+            {project.link !== "#" ? (
+              <a href={project.link} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="sm" className="bg-white/50 backdrop-blur-sm hover:bg-white/70">
+                  View Project <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </a>
+            ) : (
+              <Button variant="outline" size="sm" className="bg-white/50 backdrop-blur-sm hover:bg-white/70">
+                View Project <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            )}
             <Button variant="ghost" size="sm">
               <Github className="h-4 w-4" />
             </Button>
